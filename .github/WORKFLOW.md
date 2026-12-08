@@ -47,6 +47,15 @@ may add stricter rules. It never loosens anything here.
 A PR that cannot get clean without Lu (a decision, a credential, a missing
 service) is reported as blocked with the exact blocker, not as ready.
 
+Preparation is silent. Inside an already-agreed task, the mechanical,
+reversible steps (branch updates, CI re-runs, rebases, review-fix loops) are
+pipeline work: never put them to Lu, or to an orchestrator, as questions or
+interim approvals. A worker asking its orchestrator whether to rebase is the
+same babysitting with an extra hop. Lu is brought only the finished state: a
+clean PR ready for his merge decision, a blocker, or a genuine judgement call.
+Judgement calls, blockers and everything Lu reserved (merges, deploys,
+spending, outward-facing actions) still surface.
+
 ### Clean
 
 A PR is clean when all of these hold on its latest commit:
@@ -180,7 +189,13 @@ No user-visible change may merge until its user-facing entry is present.
   `[T3: <thread>]` and addressed to `@luinbytes/moxie`, per the global agent
   rules on each machine. Moxie answers a thread by steering it, never by a
   board acknowledgement.
-- Moxie's Merge Gate chat holds only what needs Lu: decisions, blockers and
-  clean PRs. Project work and detail go to the project's own chat.
+- A thread is done only when its completion post is on the board (General,
+  `merge-gate`), marked `[T3: <thread>]` and addressed to `@luinbytes/moxie`.
+  This holds for every thread, whatever chat briefed it, including review-only
+  and no-code threads. Every brief names this step.
+- Outcome reports (merges, completions, PRs ready for review) go to the Merge
+  Gate only, never duplicated into a project chat. The Merge Gate chat holds
+  what needs Lu: decisions, blockers and clean PRs. Project chats hold working
+  detail while work is in flight.
 - One driver per thread. A thread Moxie drives carries `[M]` at the start of
   its title, permanently.
