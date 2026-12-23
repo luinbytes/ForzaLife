@@ -1,4 +1,4 @@
-use forzalife::locations::{Location, LocationKind, Locations};
+use ball_horizon::locations::{Location, LocationKind, Locations};
 
 #[test]
 fn nearest_service_location_is_selected_by_world_distance() {

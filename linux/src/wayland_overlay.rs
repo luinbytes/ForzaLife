@@ -45,7 +45,7 @@ where
         &qh,
         wl_surface,
         Layer::Overlay,
-        Some("forzalife-overlay"),
+        Some("ball-horizon-overlay"),
         None,
     );
     layer.set_anchor(Anchor::TOP | Anchor::BOTTOM | Anchor::LEFT | Anchor::RIGHT);
@@ -128,13 +128,13 @@ where
         let mut encoder = gpu
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
-                label: Some("forzalife-overlay"),
+                label: Some("ball-horizon-overlay"),
             });
         let mut command_buffers =
             renderer.update_buffers(&gpu.device, &gpu.queue, &mut encoder, &paint_jobs, &screen);
         {
             let pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                label: Some("forzalife-overlay"),
+                label: Some("ball-horizon-overlay"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                     view: &view,
                     resolve_target: None,
@@ -332,7 +332,7 @@ impl Gpu {
         }))?;
         let (device, queue) =
             pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-                label: Some("forzalife-overlay"),
+                label: Some("ball-horizon-overlay"),
                 required_features: wgpu::Features::empty(),
                 required_limits: wgpu::Limits::downlevel_defaults(),
                 memory_hints: wgpu::MemoryHints::Performance,

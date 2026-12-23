@@ -1,31 +1,31 @@
 <img width="443" height="254" alt="LogoYuna" src="https://github.com/user-attachments/assets/60491faf-f06f-47e9-9ab3-c8a490efe5fd" />
 
-# ForzaLife
+# Ball Horizon
 Safe add-on for Forza Horizon 6 adding fuel usage, periodic oil maintenance, boost gauge and more.
 
 ## Linux companion
 
-This fork adds a native Rust Linux port under [`linux/`](linux/). It listens to the FH6 Data Out UDP feed and renders a transparent, click-through HUD inside gamescope, matching the Windows application's behavior and presentation.
+Ball Horizon is a fork of [ForzaLife](https://github.com/puffinflight/ForzaLife). It adds a native Rust Linux port under [`linux/`](linux/). It listens to the FH6 Data Out UDP feed and renders a transparent, click-through HUD inside gamescope, matching the Windows application's behavior and presentation.
 
 Build and install:
 
 ```sh
 cd linux
 cargo build --release --locked
-install -Dm755 target/release/forzalife ~/.local/bin/forzalife
+install -Dm755 target/release/ball-horizon ~/.local/bin/ball-horizon
 ```
 
-Keep the Steam launch option as gamescope only. The enabled `forzalife.service` watcher starts exactly one overlay when FH6 appears:
+Keep the Steam launch option as gamescope only. The enabled `ball-horizon.service` watcher starts exactly one overlay when FH6 appears:
 
 ```sh
 gamescope -f -r 144 -w 1920 -h 1080 -- %command%
 ```
 
-Do not add `forzalife session` to the launch option, or it will compete with the watcher.
+Do not add `ball-horizon session` to the launch option, or it will compete with the watcher.
 
-Then enable Data Out in FH6 with IP `127.0.0.1` and port `8080`. Set another port by placing `FORZALIFE_PORT=9000` before `gamescope`.
+Then enable Data Out in FH6 with IP `127.0.0.1` and port `8080`. Set another port by placing `BALL_HORIZON_PORT=9000` before `gamescope`.
 
-The Linux HUD shows boost with a PSI readout, persistent per-car fuel, odometer, average MPG and km/L, and oil state, plus service navigation using the Windows release's bundled world map. It also provides a driving HUD with speed, gear, RPM, shift stages, throttle, race position, session distance, and Life, Drive, and Minimal modes. Use the arrow keys: Right opens/selects, Up and Down navigate, and Left goes back. Enter confirms numeric input and Escape cancels it. The menu includes mini navigation, the vehicle info card, manual odometer sync, manual fuel level for testing, per-car fuel-usage pause, driving-session reset, HUD mode cycling, and a `Reload overlay` action that reloads the overlay without restarting Forza. Stop within 25 m of a gas station and hold Enter or controller B to refuel gradually with visible progress; a workshop services its oil. Running out of fuel pulse-limits keyboard `W` and the controller right trigger during free roam while forwarding every other input unchanged. The input proxy requires read access to `/dev/input/event*` and write access to `/dev/uinput`; device grabs are released automatically when ForzaLife exits. It does not read memory from or modify FH6. See [`docs/research/linux-overlay.md`](docs/research/linux-overlay.md) for Linux overlay setup notes.
+The Linux HUD shows boost with a PSI readout, persistent per-car fuel, odometer, average MPG and km/L, and oil state, plus service navigation using the Windows release's bundled world map. It also provides a driving HUD with speed, gear, RPM, shift stages, throttle, race position, session distance, and Life, Drive, and Minimal modes. Use the arrow keys: Right opens/selects, Up and Down navigate, and Left goes back. Enter confirms numeric input and Escape cancels it. The menu includes mini navigation, the vehicle info card, manual odometer sync, manual fuel level for testing, per-car fuel-usage pause, driving-session reset, HUD mode cycling, and a `Reload overlay` action that reloads the overlay without restarting Forza. Stop within 25 m of a gas station and hold Enter or controller B to refuel gradually with visible progress; a workshop services its oil. Running out of fuel pulse-limits keyboard `W` and the controller right trigger during free roam while forwarding every other input unchanged. The input proxy requires read access to `/dev/input/event*` and write access to `/dev/uinput`; device grabs are released automatically when Ball Horizon exits. It does not read memory from or modify FH6. See [`docs/research/linux-overlay.md`](docs/research/linux-overlay.md) for Linux overlay setup notes.
 
 ## Hello
 

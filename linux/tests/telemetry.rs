@@ -1,4 +1,4 @@
-use forzalife::telemetry::{PACKET_SIZE, ParseError, parse};
+use ball_horizon::telemetry::{PACKET_SIZE, ParseError, parse};
 
 fn put_i32(packet: &mut [u8; PACKET_SIZE], offset: usize, value: i32) {
     packet[offset..offset + 4].copy_from_slice(&value.to_le_bytes());

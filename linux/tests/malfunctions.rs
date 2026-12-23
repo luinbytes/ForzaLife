@@ -1,4 +1,4 @@
-use forzalife::{
+use ball_horizon::{
     malfunctions::{FuelStarvation, StarvationAction},
     model::LifeSnapshot,
     telemetry::Telemetry,

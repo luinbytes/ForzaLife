@@ -1,4 +1,4 @@
-use forzalife::input_proxy::{limit_analog_throttle, limit_digital_throttle};
+use ball_horizon::input_proxy::{limit_analog_throttle, limit_digital_throttle};
 
 #[test]
 fn starvation_pulse_limits_keyboard_and_trigger_without_stopping_the_car() {

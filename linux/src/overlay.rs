@@ -285,12 +285,12 @@ impl OverlayApp {
         }
 
         let menu_opacity = context.animate_bool_with_time(
-            egui::Id::new("forzalife-menu-opacity"),
+            egui::Id::new("ball-horizon-menu-opacity"),
             matches!(self.menu.page(), MenuPage::Main | MenuPage::Navigation),
             0.2,
         );
         let card_opacity = context.animate_bool_with_time(
-            egui::Id::new("forzalife-card-opacity"),
+            egui::Id::new("ball-horizon-card-opacity"),
             self.menu.page() == MenuPage::VehicleCard,
             0.25,
         );
@@ -567,7 +567,7 @@ fn install_forza_fonts(context: &egui::Context) {
 fn load_boost_background(context: &egui::Context) -> egui::TextureHandle {
     load_texture(
         context,
-        "forzalife-boost-background",
+        "ball-horizon-boost-background",
         include_bytes!("../assets/boost_bg.png"),
     )
 }
@@ -583,22 +583,22 @@ fn load_hud_icons(context: &egui::Context) -> HudIcons {
     HudIcons {
         fuel: load_texture(
             context,
-            "forzalife-fuel-icon",
+            "ball-horizon-fuel-icon",
             include_bytes!("../assets/fuel_icon.png"),
         ),
         battery: load_texture(
             context,
-            "forzalife-fuel-battery-icon",
+            "ball-horizon-fuel-battery-icon",
             include_bytes!("../assets/fuel_battery_icon.png"),
         ),
         oil: load_texture(
             context,
-            "forzalife-oil-icon",
+            "ball-horizon-oil-icon",
             include_bytes!("../assets/oil_icon.png"),
         ),
         workshop: load_texture(
             context,
-            "forzalife-workshop-icon",
+            "ball-horizon-workshop-icon",
             include_bytes!("../assets/workshop_icon.png"),
         ),
     }
@@ -735,7 +735,7 @@ fn render_menu(
     screen_size: [f32; 2],
 ) {
     let target = menu_rect(screen_size);
-    egui::Area::new(egui::Id::new("forzalife-menu"))
+    egui::Area::new(egui::Id::new("ball-horizon-menu"))
         .fixed_pos(target.min)
         .show(context, |ui| {
             ui.set_opacity(opacity);
@@ -871,7 +871,7 @@ fn render_vehicle_card(
     }
 
     let target = vehicle_card_rect(screen_size);
-    egui::Area::new(egui::Id::new("forzalife-vehicle-card"))
+    egui::Area::new(egui::Id::new("ball-horizon-vehicle-card"))
         .fixed_pos(target.min)
         .show(context, |ui| {
             ui.set_opacity(opacity);
@@ -975,7 +975,7 @@ fn render_odometer_input(
 ) {
     render_number_input(
         context,
-        "forzalife-odometer-input",
+        "ball-horizon-odometer-input",
         "SET ODOMETER",
         &format!("Current: {:.1} km", current_odometer_m / 1_000.0),
         "Type dashboard mileage",
@@ -995,7 +995,7 @@ fn render_fuel_input(
 ) {
     render_number_input(
         context,
-        "forzalife-fuel-input",
+        "ball-horizon-fuel-input",
         "SET FUEL FOR TESTING",
         &format!(
             "Current: {:.0}%",
@@ -1101,7 +1101,7 @@ fn vehicle_card_rect(screen_size: [f32; 2]) -> egui::Rect {
 }
 
 fn render_intro(context: &egui::Context, packets: u64, port: u16) {
-    egui::Area::new(egui::Id::new("forzalife-intro"))
+    egui::Area::new(egui::Id::new("ball-horizon-intro"))
         .anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-30.0, -60.0))
         .show(context, |ui| {
             egui::Frame::new()
@@ -1119,7 +1119,7 @@ fn render_intro(context: &egui::Context, packets: u64, port: u16) {
                             egui::RichText::new(if packets == 0 {
                                 format!("Waiting for first telemetry on port {port}")
                             } else {
-                                "ForzaLife is waiting for Horizon 6".to_owned()
+                                "Ball Horizon is waiting for Horizon 6".to_owned()
                             })
                             .font(forza_font(15.0, false))
                             .color(egui::Color32::WHITE),
@@ -1145,7 +1145,7 @@ fn render_drive_hud(
         if compact { 230.0 } else { 440.0 },
         if compact { 82.0 } else { 158.0 },
     ) * scale;
-    egui::Area::new(egui::Id::new("forzalife-drive-hud"))
+    egui::Area::new(egui::Id::new("ball-horizon-drive-hud"))
         .anchor(egui::Align2::RIGHT_TOP, egui::vec2(-24.0, 24.0) * scale)
         .show(context, |ui| {
             let (rect, _) = ui.allocate_exact_size(size, egui::Sense::hover());
@@ -1243,7 +1243,7 @@ fn render_race_hud(
     }
     let scale = overlay_scale(screen_size);
     let target = hud_rect(screen_size);
-    egui::Area::new(egui::Id::new("forzalife-race-hud"))
+    egui::Area::new(egui::Id::new("ball-horizon-race-hud"))
         .fixed_pos(target.min)
         .show(context, |ui| {
             let (hud, _) = ui.allocate_exact_size(target.size(), egui::Sense::hover());
@@ -1553,7 +1553,7 @@ fn render_refueling(
     let scale = overlay_scale(screen_size);
     let size = egui::vec2(360.0, 78.0) * scale;
     let position = egui::pos2((screen_size[0] - size.x) * 0.5, 54.0 * scale);
-    egui::Area::new(egui::Id::new("forzalife-refueling"))
+    egui::Area::new(egui::Id::new("ball-horizon-refueling"))
         .fixed_pos(position)
         .show(context, |ui| {
             let (rect, _) = ui.allocate_exact_size(size, egui::Sense::hover());
@@ -1625,7 +1625,7 @@ fn render_navigation_hud(
         return;
     };
     let scale = overlay_scale(screen_size);
-    egui::Area::new(egui::Id::new("forzalife-navigation"))
+    egui::Area::new(egui::Id::new("ball-horizon-navigation"))
         .fixed_pos([240.0 * scale, (screen_size[1] - 358.0 * scale).max(0.0)])
         .show(context, |ui| {
             let icon = match target {
@@ -1656,7 +1656,7 @@ fn spawn_receiver(
         let mut last_save = Instant::now();
         let mut last_refuel_sample: Option<(i32, u32)> = None;
         let mut fuel_starvation = FuelStarvation::default();
-        let input_proxy_disabled = env::var_os("FORZALIFE_DISABLE_INPUT_PROXY").is_some();
+        let input_proxy_disabled = env::var_os("BALL_HORIZON_DISABLE_INPUT_PROXY").is_some();
         let mut input_proxy = if input_proxy_disabled {
             None
         } else {
@@ -1838,7 +1838,7 @@ fn spawn_input_listener() -> Receiver<InputEvent> {
     let (sender, receiver) = mpsc::channel();
     thread::spawn(move || {
         if let Err(error) = watch_input(sender) {
-            eprintln!("could not register the ForzaLife menu keys: {error}");
+            eprintln!("could not register the Ball Horizon menu keys: {error}");
         }
     });
     receiver
@@ -1953,7 +1953,7 @@ fn state_path() -> PathBuf {
         .map(PathBuf::from)
         .or_else(|| env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/state")))
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("forzalife/vehicles.json")
+        .join("ball-horizon/vehicles.json")
 }
 
 #[cfg(test)]

@@ -1,9 +1,9 @@
 [package]
-name = "forzalife"
+name = "ball-horizon"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-description = "Native ForzaLife port for Forza Horizon 6 on Linux"
+description = "Native Ball Horizon port for Forza Horizon 6 on Linux"
 
 [dependencies]
 ctrlc = "3.4"
