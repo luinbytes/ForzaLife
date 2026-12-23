@@ -140,6 +140,14 @@ impl MenuState {
         }
     }
 
+    pub fn confirm(&mut self) -> MenuEffect {
+        if self.page == MenuPage::Closed {
+            MenuEffect::None
+        } else {
+            self.primary()
+        }
+    }
+
     fn open(&mut self, page: MenuPage) {
         self.page = page;
         self.selected = 0;

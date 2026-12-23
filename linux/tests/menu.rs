@@ -19,6 +19,14 @@ fn main_menu_matches_the_windows_interaction_flow() {
 }
 
 #[test]
+fn confirm_does_not_open_a_closed_menu() {
+    let mut menu = MenuState::default();
+
+    assert_eq!(menu.confirm(), MenuEffect::None);
+    assert_eq!(menu.page(), MenuPage::Closed);
+}
+
+#[test]
 fn navigation_submenu_sets_and_clears_the_target() {
     let mut menu = MenuState::default();
     menu.primary();

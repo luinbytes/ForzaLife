@@ -484,11 +484,16 @@ impl OverlayApp {
                 continue;
             }
 
+            let menu_effect = match input {
+                InputEvent::Primary => self.menu.primary(),
+                InputEvent::Confirm => self.menu.confirm(),
+                _ => MenuEffect::None,
+            };
             match input {
                 InputEvent::Up => self.menu.up(),
                 InputEvent::Down => self.menu.down(),
                 InputEvent::Back | InputEvent::Cancel => self.menu.back(),
-                InputEvent::Primary | InputEvent::Confirm => match self.menu.primary() {
+                InputEvent::Primary | InputEvent::Confirm => match menu_effect {
                     MenuEffect::None => {}
                     MenuEffect::ReloadOverlay => return (updated_life, true),
                     MenuEffect::ToggleUsage => {
@@ -662,16 +667,6 @@ fn main_menu_rows(usage_paused: bool, hud_mode: HudMode) -> Vec<MenuRow> {
         MenuRow {
             icon: "HUD",
             text: format!("HUD mode: {}", hud_mode_label(hud_mode)),
-            enabled: true,
-        },
-        MenuRow {
-            icon: "↺",
-            text: "Reset drive session".to_owned(),
-            enabled: true,
-        },
-        MenuRow {
-            icon: "HUD",
-            text: "Cycle HUD mode".to_owned(),
             enabled: true,
         },
         MenuRow {
@@ -1959,7 +1954,8 @@ fn state_path() -> PathBuf {
 #[cfg(test)]
 mod tests {
     use super::{
-        BoostGaugeState, boost_needle_angle, hud_rect, menu_rect, overlay_scale, vehicle_card_rect,
+        BoostGaugeState, HudMode, MENU_SIZE, boost_needle_angle, hud_rect, main_menu_rows,
+        menu_rect, overlay_scale, vehicle_card_rect,
     };
     use egui;
 
@@ -1996,6 +1992,29 @@ mod tests {
             hud_rect([1920.0, 1080.0]),
             egui::Rect::from_min_size(egui::pos2(1518.0, 787.0), egui::vec2(400.0, 291.0),)
         );
+    }
+
+    #[test]
+    fn main_menu_has_nine_rows_that_fit_the_windows_panel() {
+        let rows = main_menu_rows(false, HudMode::Life);
+        let labels: Vec<_> = rows.iter().map(|row| row.text.as_str()).collect();
+
+        assert_eq!(
+            labels,
+            vec![
+                "Set mini nav",
+                "Vehicle info card",
+                "Pause fuel usage for this car",
+                "Set odometer",
+                "Set fuel level (testing)",
+                "Reset driving session",
+                "HUD mode: Life",
+                "Close menu",
+                "Reload overlay",
+            ]
+        );
+        let last_row_bottom = 6.0 + (rows.len() - 1) as f32 * 42.0 + 40.0;
+        assert!(last_row_bottom <= MENU_SIZE[1]);
     }
 
     #[test]
