@@ -7,7 +7,7 @@ use std::{
 
 #[test]
 fn session_returns_the_game_exit_status() {
-    let status = Command::new(env!("CARGO_BIN_EXE_forzalife"))
+    let status = Command::new(env!("CARGO_BIN_EXE_ball-horizon"))
         .args(["session", "/bin/sh", "-c", "exit 7"])
         .env("DISPLAY", ":99999")
         .stdout(Stdio::null())
@@ -25,7 +25,7 @@ fn probe_rejects_a_non_fh6_datagram() {
         .local_addr()
         .unwrap()
         .port();
-    let mut probe = Command::new(env!("CARGO_BIN_EXE_forzalife"))
+    let mut probe = Command::new(env!("CARGO_BIN_EXE_ball-horizon"))
         .args(["probe", &port.to_string()])
         .stdout(Stdio::null())
         .stderr(Stdio::null())

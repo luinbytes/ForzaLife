@@ -6,7 +6,7 @@ Preserve the upstream Windows documentation and release links. Linux support liv
 
 ### Issue tracker
 
-Issues live in GitHub Issues for `luinbytes/ForzaLife`. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues for `luinbytes/ball-horizon`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

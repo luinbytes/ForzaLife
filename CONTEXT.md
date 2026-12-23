@@ -1,8 +1,8 @@
-# ForzaLife context
+# Ball Horizon context
 
 ## Purpose
 
-ForzaLife adds persistent vehicle-life simulation around Forza telemetry. This fork ports the Windows application to a native Linux companion.
+Ball Horizon, a fork of ForzaLife, adds persistent vehicle-life simulation around Forza telemetry. This fork ports the Windows application to a native Linux companion.
 
 ## Vocabulary
 

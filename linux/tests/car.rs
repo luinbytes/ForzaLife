@@ -1,4 +1,4 @@
-use forzalife::car::CarDatabase;
+use ball_horizon::car::CarDatabase;
 
 #[test]
 fn bundled_car_database_matches_the_windows_vehicle_metadata() {
@@ -16,7 +16,7 @@ fn bundled_car_database_matches_the_windows_vehicle_metadata() {
     assert_eq!(peel.tank_capacity_liters(1), 35.0);
     assert_eq!(peel.tank_capacity_liters(8), 80.0);
     assert_eq!(
-        forzalife::car::CarInfo::fallback_tank_capacity_liters(6),
+        ball_horizon::car::CarInfo::fallback_tank_capacity_liters(6),
         65.0
     );
 

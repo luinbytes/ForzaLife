@@ -132,7 +132,7 @@ fn find_device(matches: fn(&Device) -> bool, description: &str) -> io::Result<De
             continue;
         };
         let name = device.name().unwrap_or_default();
-        if !name.contains("ForzaLife")
+        if !name.contains("Ball Horizon")
             && !name.contains("passthrough")
             && !name.contains("ydotool")
             && matches(&device)
@@ -215,7 +215,7 @@ fn display_device(path: &Path, device: &Device) -> String {
 }
 
 fn virtual_keyboard(device: &Device) -> io::Result<VirtualDevice> {
-    let name = device.name().unwrap_or("ForzaLife Keyboard Proxy");
+    let name = device.name().unwrap_or("Ball Horizon Keyboard Proxy");
     let keys = device
         .supported_keys()
         .ok_or_else(|| io::Error::other("keyboard has no key capabilities"))?;
@@ -232,7 +232,7 @@ fn virtual_controller(device: &Device) -> io::Result<VirtualDevice> {
         .supported_keys()
         .ok_or_else(|| io::Error::other("controller has no button capabilities"))?;
     let mut builder = VirtualDevice::builder()?
-        .name("ForzaLife Virtual Controller")
+        .name("Ball Horizon Virtual Controller")
         .input_id(device.input_id())
         .with_properties(device.properties())?
         .with_keys(keys)?;

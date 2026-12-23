@@ -7,13 +7,13 @@ FH6 sends its Data Out packets over UDP. The Linux binary receives them on `127.
 Enable the user watcher once, then keep the Steam launch option as gamescope only:
 
 ```sh
-systemctl --user enable --now forzalife.service
+systemctl --user enable --now ball-horizon.service
 gamescope <your flags> -- %command%
 ```
 
-The watcher starts and stops one overlay for the game lifetime and selects the nested display automatically. Do not add `forzalife session` to the launch option. The default port can be changed with `FORZALIFE_PORT`. The main menu's `Reload overlay` action replaces only the overlay process in place, preserving Forza, gamescope, the telemetry port, and the inherited display environment; expect a brief redraw while the new process starts.
+The watcher starts and stops one overlay for the game lifetime and selects the nested display automatically. Do not add `ball-horizon session` to the launch option. The default port can be changed with `BALL_HORIZON_PORT`. The main menu's `Reload overlay` action replaces only the overlay process in place, preserving Forza, gamescope, the telemetry port, and the inherited display environment; expect a brief redraw while the new process starts.
 
-Validation uses the Rust test suite plus a live FH6 run: confirm the process is listening on the selected UDP port, verify the `forzalife-overlay` layer is on gamescope's nested Wayland display, and verify that input passes through the overlay to the game.
+Validation uses the Rust test suite plus a live FH6 run: confirm the process is listening on the selected UDP port, verify the `ball-horizon-overlay` layer is on gamescope's nested Wayland display, and verify that input passes through the overlay to the game.
 
 The Linux build embeds the Windows release's `cardata.csv` metadata and the 118 points of interest decoded from `WorldData/world_map.dat`. Its main menu, navigation submenu, vehicle card fields, selection behavior, four-second timeout, and default `L`, `;`, and `'` controls follow the decompiled v0.4.2-beta implementation.
 
@@ -27,6 +27,6 @@ The bundled map data contains 118 gas stations, workshops, and convenience store
 
 ## Implementation references
 
-- [Upstream ForzaLife](https://github.com/puffinflight/ForzaLife) and its [v0.4.2-beta release](https://github.com/puffinflight/ForzaLife/releases/tag/v.0.4.2-beta) remain the authoritative Windows implementation and release reference.
+- [Upstream Ball Horizon](https://github.com/puffinflight/ForzaLife) and its [v0.4.2-beta release](https://github.com/puffinflight/ForzaLife/releases/tag/v.0.4.2-beta) remain the authoritative Windows implementation and release reference.
 - [Flowhooks window setup](https://github.com/luinbytes/flowhooks-cs2/blob/main/src/ui/window_context.rs) confirms the gamescope-compatible X11 approach: request a transparent GL surface and clear it with zero alpha.
 - The local IR2 `app/src/overlay/wgpu_ctx.rs` implementation independently confirms premultiplied alpha with a transparent surface clear.

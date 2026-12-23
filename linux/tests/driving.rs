@@ -1,4 +1,4 @@
-use forzalife::{
+use ball_horizon::{
     driving::{DriveSession, DriveSnapshot, Gear},
     model::LifeSnapshot,
     telemetry::Telemetry,

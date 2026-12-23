@@ -1,4 +1,4 @@
-use forzalife::{
+use ball_horizon::{
     locations::LocationKind,
     menu::{MenuEffect, MenuPage, MenuState},
 };

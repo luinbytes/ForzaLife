@@ -1,4 +1,4 @@
-use forzalife::{overlay, telemetry};
+use ball_horizon::{overlay, telemetry};
 use std::{
     env,
     net::UdpSocket,
@@ -15,7 +15,7 @@ fn main() -> ExitCode {
     match run() {
         Ok(code) => ExitCode::from(code),
         Err(error) => {
-            eprintln!("forzalife: {error}");
+            eprintln!("ball-horizon: {error}");
             ExitCode::FAILURE
         }
     }
@@ -44,7 +44,7 @@ fn run() -> Result<u8, Box<dyn std::error::Error>> {
 
 fn parse_port(value: Option<String>) -> Result<u16, Box<dyn std::error::Error>> {
     Ok(value
-        .or_else(|| env::var("FORZALIFE_PORT").ok())
+        .or_else(|| env::var("BALL_HORIZON_PORT").ok())
         .as_deref()
         .unwrap_or("8080")
         .parse()
@@ -99,10 +99,10 @@ fn terminate(child: &mut Child) {
 
 fn print_help() {
     println!(
-        "ForzaLife Linux\n\n\
+        "Ball Horizon Linux\n\n\
          Usage:\n  \
-         forzalife overlay [PORT]       Run the overlay (default UDP port: 8080)\n  \
-         forzalife probe [PORT]         Print one validated FH6 packet\n  \
-         forzalife session COMMAND...   Run COMMAND; watcher owns the overlay"
+         ball-horizon overlay [PORT]       Run the overlay (default UDP port: 8080)\n  \
+         ball-horizon probe [PORT]         Print one validated FH6 packet\n  \
+         ball-horizon session COMMAND...   Run COMMAND; watcher owns the overlay"
     );
 }

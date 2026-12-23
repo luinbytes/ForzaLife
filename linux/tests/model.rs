@@ -1,4 +1,4 @@
-use forzalife::{
+use ball_horizon::{
     model::{DEFAULT_TANK_LITERS, OIL_INTERVAL_METERS, Simulation},
     telemetry::Telemetry,
 };
@@ -219,7 +219,7 @@ fn refuelling_adds_fuel_in_steps_and_stops_at_capacity() {
 
 #[test]
 fn trip_odometer_survives_a_save_and_load() {
-    let path = std::env::temp_dir().join(format!("forzalife-model-{}.json", std::process::id()));
+    let path = std::env::temp_dir().join(format!("ball-horizon-model-{}.json", std::process::id()));
     let mut simulation = Simulation::default();
     simulation.update(&telemetry(1_000, 0.0, 0.0));
     simulation.update(&telemetry(2_000, 100.0, 0.0));
@@ -234,7 +234,7 @@ fn trip_odometer_survives_a_save_and_load() {
 #[test]
 fn every_car_restores_its_complete_life_state() {
     let path = std::env::temp_dir().join(format!(
-        "forzalife-per-car-state-{}.json",
+        "ball-horizon-per-car-state-{}.json",
         std::process::id()
     ));
     let mut simulation = Simulation::default();
@@ -277,7 +277,7 @@ fn manual_odometer_sync_preserves_the_trip() {
 #[test]
 fn failed_odometer_save_rolls_back_the_value() {
     let blocker =
-        std::env::temp_dir().join(format!("forzalife-save-blocker-{}", std::process::id()));
+        std::env::temp_dir().join(format!("ball-horizon-save-blocker-{}", std::process::id()));
     std::fs::write(&blocker, b"not a directory").expect("create save blocker");
     let path = blocker.join("vehicles.json");
     let mut simulation = Simulation::default();
@@ -295,7 +295,7 @@ fn failed_odometer_save_rolls_back_the_value() {
 
 #[test]
 fn test_fuel_percentage_is_saved_without_changing_distance() {
-    let path = std::env::temp_dir().join(format!("forzalife-fuel-{}.json", std::process::id()));
+    let path = std::env::temp_dir().join(format!("ball-horizon-fuel-{}.json", std::process::id()));
     let mut simulation = Simulation::default();
     simulation.update_with_capacity(&telemetry(1_000, 0.0, 0.0), 60.0);
     simulation.update_with_capacity(&telemetry(2_000, 0.0, 0.0), 60.0);
@@ -316,7 +316,7 @@ fn test_fuel_percentage_is_saved_without_changing_distance() {
 #[test]
 fn legacy_economy_history_is_discarded_before_a_new_sample() {
     let path = std::env::temp_dir().join(format!(
-        "forzalife-legacy-economy-{}.json",
+        "ball-horizon-legacy-economy-{}.json",
         std::process::id()
     ));
     std::fs::write(
