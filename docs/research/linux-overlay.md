@@ -27,6 +27,6 @@ The bundled map data contains 118 gas stations, workshops, and convenience store
 
 ## Implementation references
 
-- [Upstream Ball Horizon](https://github.com/puffinflight/ForzaLife) and its [v0.4.2-beta release](https://github.com/puffinflight/ForzaLife/releases/tag/v.0.4.2-beta) remain the authoritative Windows implementation and release reference.
+- [Upstream ForzaLife](https://github.com/puffinflight/ForzaLife) and its [v0.4.2-beta release](https://github.com/puffinflight/ForzaLife/releases/tag/v.0.4.2-beta) remain the authoritative Windows implementation and release reference.
 - [Flowhooks window setup](https://github.com/luinbytes/flowhooks-cs2/blob/main/src/ui/window_context.rs) confirms the gamescope-compatible X11 approach: request a transparent GL surface and clear it with zero alpha.
 - The local IR2 `app/src/overlay/wgpu_ctx.rs` implementation independently confirms premultiplied alpha with a transparent surface clear.
